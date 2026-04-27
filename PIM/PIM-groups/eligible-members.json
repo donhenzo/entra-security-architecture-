@@ -1,0 +1,14 @@
+[
+  {
+    "displayName": "",
+    "userId": "<Object ID>",
+    "accessId": "member",
+    "justification": ""
+  },
+  {
+    "displayName": "Jane Smith",
+    "userId": "<Jane's Object ID>",
+    "accessId": "member",
+    "justification": "ITOps team member — Internal Portal eligible access"
+  }
+]
