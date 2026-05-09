@@ -192,7 +192,7 @@ Silence is treated as approval to remove access, not approval to retain it. This
 ```
 ENTRA-SECURITY/
 ├── README.md                        ← This file
-├── architecture-diagram.png         ← Entra ID component diagram
+├── architecture-diagram.svg         ← Entra ID component diagram
 │
 ├── phase-1-sso/
 │   ├── notes.md                     ← Claims mapping rationale, protocol decisions
