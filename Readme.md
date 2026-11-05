@@ -43,11 +43,11 @@ No layer is sufficient on its own. Phase 1 establishes federated identity as the
 
 | Field | Detail |
 |---|---|
-| Company | Contoso Retail Group (fictional lab environment) |
-| Employees | 250 users |
+| Company | Accoland Industries |
+| Employees | 100 users |
 | Departments | Engineering, Finance, HR, Sales, IT Operations |
 | Platform | Microsoft Entra ID P2 (30-day trial) |
-| Tenant ID | `72223013-0232-4d12-9a35-28ea984212fd` |
+| Tenant ID | "   " |
 | Licence | Microsoft Entra ID P2 |
 
 ---
@@ -167,7 +167,7 @@ Identity Protection evaluates every sign-in for risk signals — anonymous IP ad
 | User Risk Policy | User risk = High | Require password reset |
 | Sign-in Risk Policy | Sign-in risk = Medium or above | Require MFA |
 
-> **Note:** As of the current Entra portal, standalone Identity Protection policy blades have been migrated into Conditional Access. These are now authored as Conditional Access policies with risk-based conditions. The enforcement is functionally equivalent.
+
 
 ### Access Reviews
 
@@ -199,21 +199,10 @@ ENTRA-SECURITY/
 │   └── screenshots/                 ← 19 screenshots (sensitive values redacted)
 │
 ├── phase-2-conditional-access/
-│   ├── 00-connect-graph.ps1
-│   ├── 01-ca-mfa-all-users.ps1
-│   ├── 02-ca-block-legacy-auth.ps1
-│   ├── 03-ca-admin-protection.ps1
-│   ├── 04-ca-location-based-mfa.ps1
-│   ├── 05-ca-sensitive-apps.ps1
-│   └── screenshots/                 ← Report-only insights + enabled state
+│                ← Report-only insights + enabled state
 │
 └── phase-3-governance/
-    ├── 00-connect-pim.ps1
-    ├── 01-pim-role-assignments.ps1
-    ├── 02-pim-globaladmin-settings.ps1
-    ├── 03-pim-useradmin-settings.ps1
-    ├── 04-pim-secadmin-settings.ps1
-    └── screenshots/                 ← PIM, Identity Protection, Access Reviews
+                ← PIM, Identity Protection, Access Reviews
 ```
 
 ---
