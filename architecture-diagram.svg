@@ -1,0 +1,205 @@
+<svg width="100%" viewBox="0 0 680 840" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Accoland Industries — Entra ID Zero Trust Identity Architecture</title>
+<desc>Three-layer Zero Trust architecture diagram showing Identity (SSO), Access (Conditional Access), and Governance (PIM) layers for Accoland Industries</desc>
+
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <style>
+    text { font-family: Arial, sans-serif; fill: #1a1a1a; }
+    .th  { font-size: 14px; font-weight: 600; }
+    .ts  { font-size: 12px; font-weight: 400; fill: #444; }
+    .arr { stroke: #888; stroke-width: 1.2; fill: none; }
+    .div { stroke: #aaa; stroke-width: 0.5; }
+
+    /* Layer containers */
+    .layer-identity  { fill: #EEEDFE; stroke: #7F77DD; }
+    .layer-access    { fill: #E1F5EE; stroke: #1D9E75; }
+    .layer-gov       { fill: #FAEEDA; stroke: #BA7517; }
+
+    /* Inner cards */
+    .card-identity   { fill: #D8D6F8; stroke: #7F77DD; }
+    .card-access     { fill: #C2EDD9; stroke: #1D9E75; }
+    .card-gov        { fill: #FAD98A; stroke: #BA7517; }
+
+    /* Layer heading text */
+    .lh-identity { fill: #3C3489; }
+    .lh-access   { fill: #085041; }
+    .lh-gov      { fill: #633806; }
+
+    /* Card text */
+    .ct-identity { fill: #26215C; }
+    .cs-identity { fill: #534AB7; }
+    .ct-access   { fill: #04342C; }
+    .cs-access   { fill: #0F6E56; }
+    .ct-gov      { fill: #412402; }
+    .cs-gov      { fill: #854F0B; }
+
+    .divider-identity { stroke: #7F77DD; }
+    .divider-access   { stroke: #1D9E75; }
+    .divider-gov      { stroke: #BA7517; }
+
+    .connector { stroke: #999; stroke-width: 1; fill: none; }
+    .footer    { font-size: 11px; fill: #888; }
+  </style>
+</defs>
+
+<!-- ── TITLE ── -->
+<text class="th" x="340" y="30" text-anchor="middle" font-size="15" fill="#111">Accoland Industries — Entra ID Zero Trust identity architecture</text>
+
+<!-- ═══════════════════════════════════════════
+     LAYER 1 — IDENTITY (PHASE 1)
+     Container: x=30, y=48, w=620, h=226
+     ═══════════════════════════════════════════ -->
+<rect x="30" y="48" width="620" height="226" rx="14" class="layer-identity" stroke-width="0.5"/>
+<text class="th lh-identity" x="48" y="73">Phase 1 — Identity layer</text>
+<text class="ts cs-identity" x="48" y="90">SSO via SAML 2.0 and OIDC · group-based app assignment</text>
+
+<!-- Salesforce: x=50, y=106, w=168, h=148 -->
+<rect x="50" y="106" width="168" height="148" rx="8" class="card-identity" stroke-width="0.5"/>
+<text class="th ct-identity" x="134" y="130" text-anchor="middle">Salesforce</text>
+<text class="ts cs-identity" x="134" y="148" text-anchor="middle">SAML 2.0</text>
+<line x1="58" y1="159" x2="210" y2="159" class="div divider-identity"/>
+<text class="ts cs-identity" x="134" y="177" text-anchor="middle">Finance-AppUsers</text>
+<text class="ts cs-identity" x="134" y="195" text-anchor="middle">Sales-AppUsers</text>
+<text class="ts cs-identity" x="134" y="213" text-anchor="middle">Claims: email · dept · name</text>
+<text class="ts cs-identity" x="134" y="231" text-anchor="middle">Gallery app</text>
+
+<!-- GitHub: x=236, y=106, w=168, h=148 -->
+<rect x="236" y="106" width="168" height="148" rx="8" class="card-identity" stroke-width="0.5"/>
+<text class="th ct-identity" x="320" y="130" text-anchor="middle">GitHub Enterprise</text>
+<text class="ts cs-identity" x="320" y="148" text-anchor="middle">SAML 2.0</text>
+<line x1="244" y1="159" x2="396" y2="159" class="div divider-identity"/>
+<text class="ts cs-identity" x="320" y="177" text-anchor="middle">Engineering-AppUsers</text>
+<text class="ts cs-identity" x="320" y="195" text-anchor="middle">Scoped to Eng org</text>
+<text class="ts cs-identity" x="320" y="213" text-anchor="middle">Claims: email · upn</text>
+<text class="ts cs-identity" x="320" y="231" text-anchor="middle">Gallery app</text>
+
+<!-- Internal Portal: x=422, y=106, w=200, h=148 -->
+<rect x="422" y="106" width="200" height="148" rx="8" class="card-identity" stroke-width="0.5"/>
+<text class="th ct-identity" x="522" y="130" text-anchor="middle">Accoland Internal Portal</text>
+<text class="ts cs-identity" x="522" y="148" text-anchor="middle">OIDC</text>
+<line x1="430" y1="159" x2="614" y2="159" class="div divider-identity"/>
+<text class="ts cs-identity" x="522" y="177" text-anchor="middle">ITOps-AppUsers</text>
+<text class="ts cs-identity" x="522" y="195" text-anchor="middle">Custom App Registration</text>
+<text class="ts cs-identity" x="522" y="213" text-anchor="middle">ID + Access tokens</text>
+<text class="ts cs-identity" x="522" y="231" text-anchor="middle">Live token test: oidcdebugger</text>
+
+<!-- Connector: Phase 1 → Phase 2 -->
+<line x1="340" y1="274" x2="340" y2="298" class="connector" marker-end="url(#arrow)"/>
+
+<!-- ═══════════════════════════════════════════
+     LAYER 2 — ACCESS (PHASE 2)
+     Container: x=30, y=298, w=620, h=264
+     ═══════════════════════════════════════════ -->
+<rect x="30" y="298" width="620" height="264" rx="14" class="layer-access" stroke-width="0.5"/>
+<text class="th lh-access" x="48" y="323">Phase 2 — Access layer</text>
+<text class="ts cs-access" x="48" y="340">Conditional Access policies · MFA · named locations · device compliance</text>
+
+<!-- CA001: x=48, y=356, w=108, h=186 -->
+<rect x="48" y="356" width="108" height="186" rx="8" class="card-access" stroke-width="0.5"/>
+<text class="th ct-access" x="102" y="378" text-anchor="middle">CA001</text>
+<text class="ts cs-access" x="102" y="395" text-anchor="middle">MFA — all users</text>
+<line x1="56" y1="406" x2="148" y2="406" class="div divider-access"/>
+<text class="ts cs-access" x="102" y="422" text-anchor="middle">All cloud apps</text>
+<text class="ts cs-access" x="102" y="439" text-anchor="middle">Require MFA</text>
+<text class="ts cs-access" x="102" y="456" text-anchor="middle">Report-only</text>
+<text class="ts cs-access" x="102" y="480" text-anchor="middle">Baseline</text>
+<text class="ts cs-access" x="102" y="497" text-anchor="middle">coverage</text>
+<text class="ts cs-access" x="102" y="514" text-anchor="middle">all future apps</text>
+
+<!-- CA002: x=166, y=356, w=108, h=186 -->
+<rect x="166" y="356" width="108" height="186" rx="8" class="card-access" stroke-width="0.5"/>
+<text class="th ct-access" x="220" y="378" text-anchor="middle">CA002</text>
+<text class="ts cs-access" x="220" y="395" text-anchor="middle">Block legacy auth</text>
+<line x1="174" y1="406" x2="266" y2="406" class="div divider-access"/>
+<text class="ts cs-access" x="220" y="422" text-anchor="middle">All cloud apps</text>
+<text class="ts cs-access" x="220" y="439" text-anchor="middle">Block access</text>
+<text class="ts cs-access" x="220" y="456" text-anchor="middle">Report-only</text>
+<text class="ts cs-access" x="220" y="480" text-anchor="middle">MAPI · SMTP</text>
+<text class="ts cs-access" x="220" y="497" text-anchor="middle">POP · IMAP</text>
+<text class="ts cs-access" x="220" y="514" text-anchor="middle">EAS clients</text>
+
+<!-- CA003: x=284, y=356, w=108, h=186 -->
+<rect x="284" y="356" width="108" height="186" rx="8" class="card-access" stroke-width="0.5"/>
+<text class="th ct-access" x="338" y="378" text-anchor="middle">CA003</text>
+<text class="ts cs-access" x="338" y="395" text-anchor="middle">Admin protection</text>
+<line x1="292" y1="406" x2="384" y2="406" class="div divider-access"/>
+<text class="ts cs-access" x="338" y="422" text-anchor="middle">Admin roles only</text>
+<text class="ts cs-access" x="338" y="439" text-anchor="middle">MFA + session</text>
+<text class="ts cs-access" x="338" y="456" text-anchor="middle">Report-only</text>
+<text class="ts cs-access" x="338" y="480" text-anchor="middle">4-hr sign-in</text>
+<text class="ts cs-access" x="338" y="497" text-anchor="middle">frequency</text>
+<text class="ts cs-access" x="338" y="514" text-anchor="middle">Global · User · Sec</text>
+
+<!-- CA004: x=402, y=356, w=108, h=186 -->
+<rect x="402" y="356" width="108" height="186" rx="8" class="card-access" stroke-width="0.5"/>
+<text class="th ct-access" x="456" y="378" text-anchor="middle">CA004</text>
+<text class="ts cs-access" x="456" y="395" text-anchor="middle">Location MFA</text>
+<line x1="410" y1="406" x2="502" y2="406" class="div divider-access"/>
+<text class="ts cs-access" x="456" y="422" text-anchor="middle">All cloud apps</text>
+<text class="ts cs-access" x="456" y="439" text-anchor="middle">Require MFA</text>
+<text class="ts cs-access" x="456" y="456" text-anchor="middle">Report-only</text>
+<text class="ts cs-access" x="456" y="480" text-anchor="middle">Outside Corp-</text>
+<text class="ts cs-access" x="456" y="497" text-anchor="middle">Network named</text>
+<text class="ts cs-access" x="456" y="514" text-anchor="middle">location /32</text>
+
+<!-- CA005: x=520, y=356, w=112, h=186 -->
+<rect x="520" y="356" width="112" height="186" rx="8" class="card-access" stroke-width="0.5"/>
+<text class="th ct-access" x="576" y="378" text-anchor="middle">CA005</text>
+<text class="ts cs-access" x="576" y="395" text-anchor="middle">Sensitive apps</text>
+<line x1="528" y1="406" x2="624" y2="406" class="div divider-access"/>
+<text class="ts cs-access" x="576" y="422" text-anchor="middle">Salesforce</text>
+<text class="ts cs-access" x="576" y="439" text-anchor="middle">+ GitHub only</text>
+<text class="ts cs-access" x="576" y="456" text-anchor="middle">Report-only</text>
+<text class="ts cs-access" x="576" y="480" text-anchor="middle">MFA + compliant</text>
+<text class="ts cs-access" x="576" y="497" text-anchor="middle">device (both</text>
+<text class="ts cs-access" x="576" y="514" text-anchor="middle">required)</text>
+
+<!-- Connector: Phase 2 → Phase 3 -->
+<line x1="340" y1="562" x2="340" y2="586" class="connector" marker-end="url(#arrow)"/>
+
+<!-- ═══════════════════════════════════════════
+     LAYER 3 — GOVERNANCE (PHASE 3)
+     Container: x=30, y=586, w=620, h=220
+     ═══════════════════════════════════════════ -->
+<rect x="30" y="586" width="620" height="220" rx="14" class="layer-gov" stroke-width="0.5"/>
+<text class="th lh-gov" x="48" y="611">Phase 3 — Governance layer</text>
+<text class="ts cs-gov" x="48" y="628">PIM · Identity Protection · Access Reviews</text>
+
+<!-- PIM: x=50, y=644, w=190, h=142 -->
+<rect x="50" y="644" width="190" height="142" rx="8" class="card-gov" stroke-width="0.5"/>
+<text class="th ct-gov" x="145" y="666" text-anchor="middle">PIM — eligible roles</text>
+<line x1="58" y1="677" x2="232" y2="677" class="div divider-gov"/>
+<text class="ts cs-gov" x="145" y="694" text-anchor="middle">Global Admin</text>
+<text class="ts cs-gov" x="145" y="711" text-anchor="middle">MFA + approval · 2 hr max</text>
+<text class="ts cs-gov" x="145" y="728" text-anchor="middle">User Admin</text>
+<text class="ts cs-gov" x="145" y="745" text-anchor="middle">MFA only · 4 hr max</text>
+<text class="ts cs-gov" x="145" y="762" text-anchor="middle">Security Admin</text>
+<text class="ts cs-gov" x="145" y="779" text-anchor="middle">MFA only · 4 hr max</text>
+
+<!-- Identity Protection: x=258, y=644, w=184, h=142 -->
+<rect x="258" y="644" width="184" height="142" rx="8" class="card-gov" stroke-width="0.5"/>
+<text class="th ct-gov" x="350" y="666" text-anchor="middle">Identity Protection</text>
+<line x1="266" y1="677" x2="434" y2="677" class="div divider-gov"/>
+<text class="ts cs-gov" x="350" y="694" text-anchor="middle">User risk: High</text>
+<text class="ts cs-gov" x="350" y="711" text-anchor="middle">→ Require pwd reset</text>
+<text class="ts cs-gov" x="350" y="736" text-anchor="middle">Sign-in risk: Medium+</text>
+<text class="ts cs-gov" x="350" y="753" text-anchor="middle">→ Require MFA</text>
+<text class="ts cs-gov" x="350" y="779" text-anchor="middle">Via CA risk conditions</text>
+
+<!-- Access Reviews: x=460, y=644, w=172, h=142 -->
+<rect x="460" y="644" width="172" height="142" rx="8" class="card-gov" stroke-width="0.5"/>
+<text class="th ct-gov" x="546" y="666" text-anchor="middle">Access Reviews</text>
+<line x1="468" y1="677" x2="624" y2="677" class="div divider-gov"/>
+<text class="ts cs-gov" x="546" y="694" text-anchor="middle">Target: Global Admin</text>
+<text class="ts cs-gov" x="546" y="711" text-anchor="middle">Reviewer: Security team</text>
+<text class="ts cs-gov" x="546" y="728" text-anchor="middle">Frequency: Quarterly</text>
+<text class="ts cs-gov" x="546" y="753" text-anchor="middle">No response →</text>
+<text class="ts cs-gov" x="546" y="770" text-anchor="middle">Remove access</text>
+
+<!-- Footer -->
+<text class="footer" x="340" y="824" text-anchor="middle">All layers managed via Microsoft Entra ID P2 · Accoland Industries Identity Security Lab · April 2026</text>
+
+</svg>
